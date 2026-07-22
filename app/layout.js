@@ -17,6 +17,7 @@ export const metadata = {
   },
   twitter: { card: 'summary', title: '六条河原院 讃｜京都 和食・懐石料理', description: '京都・清水五条の六条河原院 讃。店舗情報、予約、アクセスをご案内します。' },
   robots: { index: true, follow: true },
+  verification: { google: 'ayHXvvh7MAYyEd0yabm5xYrI98qeN_1bfcLkvUPkbrM' },
 };
 
 export default function RootLayout({ children }) {
