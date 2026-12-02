@@ -1,5 +1,5 @@
 const store = {
-  name: '六条河原院 讃',
+  name: "六条河原院 讃｜京都 和食・懐石料理",
   romanized: 'Rokujō Kawara-in San',
   asciiName: 'Rokujo Kawara-in San',
   address: '京都府京都市下京区南京極町78',
@@ -21,7 +21,7 @@ const relatedLinks = [
   ['Yahoo!マップ 店舗ページ', 'https://map.yahoo.co.jp/v3/place/gzPTqs5svsM', '第三者掲載'],
 ];
 
-const jaBases = ['六条河原院 讃','六条河原院讃','ろくじょうかわらいん さん','京都 和食','京都 日本料理','京都 懐石料理','京都 会席料理','清水五条 和食','清水五条 日本料理','清水五条 懐石','下京区 和食','下京区 日本料理','南京極町 和食','高瀬川 和食','河原町五条 和食','五条 和食','五条 日本料理','七条 和食','京都駅 和食','京都 予約制 和食'];
+const jaBases = ["六条河原院 讃｜京都 和食・懐石料理",'六条河原院讃','ろくじょうかわらいん さん','京都 和食','京都 日本料理','京都 懐石料理','京都 会席料理','清水五条 和食','清水五条 日本料理','清水五条 懐石','下京区 和食','下京区 日本料理','南京極町 和食','高瀬川 和食','河原町五条 和食','五条 和食','五条 日本料理','七条 和食','京都駅 和食','京都 予約制 和食'];
 const jaIntents = ['店舗情報','住所','電話番号','営業時間','定休日','予約','電話予約','アクセス','地図','Googleマップ','公式サイト','Instagram','メニュー','昼営業','夜営業','懐石','会席','日本料理店','清水五条駅近く','京都市下京区'];
 const jaKeywords = jaBases.flatMap((base) => jaIntents.map((intent) => `${base} ${intent}`)).slice(0, 200);
 
@@ -42,7 +42,7 @@ const faqs = [
 
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Restaurant',
-  name: store.name, alternateName: [store.romanized, store.asciiName],
+  name: "六条河原院 讃｜京都 和食・懐石料理", alternateName: [store.romanized, store.asciiName],
   url: 'https://rokujo-kawarain-san.vercel.app/', telephone: store.phone,
   address: { '@type': 'PostalAddress', streetAddress: '南京極町78', addressLocality: '京都市', addressRegion: '京都府', addressCountry: 'JP' },
   servesCuisine: ['日本料理', '懐石料理', '会席料理', 'Japanese cuisine', 'Kaiseki'],
@@ -59,16 +59,16 @@ function SectionTitle({ eyebrow, children }) { return <div className="section-ti
 export default function Home() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-    <header className="nav"><a className="brand" href="#top"><span>六条河原院</span> 讃</a><nav><a href="#features">特徴</a><a href="#info">店舗情報</a><a href="#access">アクセス</a><a href="#faq">FAQ</a><a href="#english">English</a></nav><a className="nav-call" href={`tel:${store.phone}`}>電話する</a></header>
+    <header className="nav"><a className="brand google-store-brand" href="#top">{"六条河原院 讃｜京都 和食・懐石料理"}</a><nav><a href="#features">特徴</a><a href="#info">店舗情報</a><a href="#access">アクセス</a><a href="#faq">FAQ</a><a href="#english">English</a></nav><a className="nav-call" href={`tel:${store.phone}`}>電話する</a></header>
     <main id="top">
       <section className="hero refreshHero"><img className="refreshHeroPhoto" src="/images/refresh-hero.jpg" alt="六条河原院 讃の店舗写真" width="1179" height="984" fetchPriority="high" />
         <div className="hero-pattern" aria-hidden="true"><span>讃</span></div>
-        <div className="hero-copy"><p className="kicker">KYOTO · KIYOMIZU-GOJO</p><h1><small>六条河原院</small>讃<small>ROKUJO KAWARAIN SAN</small></h1><p className="roman">Rokujō Kawara-in San</p><p className="lead">京都・高瀬川のほど近く、南京極町にある<br className="desktop" />日本料理・懐石料理の店。</p><div className="hero-actions"><a className="button primary" href={`tel:${store.phone}`}>電話で問い合わせ</a><a className="button secondary" href={store.maps} target="_blank" rel="noopener noreferrer">Googleマップ</a></div><p className="micro">ご予約・営業状況は来店前に店舗へご確認ください</p></div>
+        <div className="hero-copy"><p className="kicker">KYOTO · KIYOMIZU-GOJO</p><h1 className="google-store-title">{"六条河原院 讃｜京都 和食・懐石料理"}</h1><p className="roman">Rokujō Kawara-in San</p><p className="lead">京都・高瀬川のほど近く、南京極町にある<br className="desktop" />日本料理・懐石料理の店。</p><div className="hero-actions"><a className="button primary" href={`tel:${store.phone}`}>電話で問い合わせ</a><a className="button secondary" href={store.maps} target="_blank" rel="noopener noreferrer">Googleマップ</a></div><p className="micro">ご予約・営業状況は来店前に店舗へご確認ください</p></div>
       </section>
 
-      <section className="intro wrap" id="features"><SectionTitle eyebrow="ABOUT">六条河原院 讃について</SectionTitle><div className="intro-grid"><p className="large-copy">季節の食材と、料理を映す器。<br />京都・清水五条で味わう日本料理。</p><div><p>六条河原院 讃（ろくじょうかわらいん さん）は、京都市下京区南京極町にある日本料理、懐石・会席料理の店です。高瀬川に近い町家の空間で、季節の食材を取り入れた料理と、骨董から現代作家の器までを用いたしつらえが紹介されています。</p><p>京阪・清水五条駅から徒歩圏内。昼と夜の営業が案内されており、予約は電話または予約サイトから確認できます。</p></div></div><div className="feature-list"><article><b>01</b><h3>日本料理・懐石</h3><p>季節の食材を取り入れた日本料理、懐石・会席料理。</p></article><article><b>02</b><h3>器としつらえ</h3><p>骨董や現代作家の器とともに楽しむ料理の時間。</p></article><article><b>03</b><h3>京都・清水五条</h3><p>高瀬川に近い南京極町、清水五条駅から徒歩圏内。</p></article></div></section><figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="六条河原院 讃の料理・店内写真" width="1179" height="1225" loading="lazy" /><figcaption>六条河原院 讃</figcaption></figure>
+      <section className="intro wrap" id="features"><SectionTitle eyebrow="ABOUT">六条河原院 讃について</SectionTitle><div className="intro-grid"><p className="large-copy">季節の食材と、料理を映す器。<br />京都・清水五条で味わう日本料理。</p><div><p>六条河原院 讃（ろくじょうかわらいん さん）は、京都市下京区南京極町にある日本料理、懐石・会席料理の店です。高瀬川に近い町家の空間で、季節の食材を取り入れた料理と、骨董から現代作家の器までを用いたしつらえが紹介されています。</p><p>京阪・清水五条駅から徒歩圏内。昼と夜の営業が案内されており、予約は電話または予約サイトから確認できます。</p></div></div><div className="feature-list"><article><b>01</b><h3>日本料理・懐石</h3><p>季節の食材を取り入れた日本料理、懐石・会席料理。</p></article><article><b>02</b><h3>器としつらえ</h3><p>骨董や現代作家の器とともに楽しむ料理の時間。</p></article><article><b>03</b><h3>京都・清水五条</h3><p>高瀬川に近い南京極町、清水五条駅から徒歩圏内。</p></article></div></section><figure className="refreshPhotoBand"><img src="/images/refresh-detail.jpg" alt="六条河原院 讃の料理・店内写真" width="1179" height="1225" loading="lazy" /><figcaption>{"六条河原院 讃｜京都 和食・懐石料理"}</figcaption></figure>
 
-      <section className="dark" id="info"><div className="wrap"><SectionTitle eyebrow="INFORMATION">店舗基本情報</SectionTitle><div className="info-grid"><dl><div><dt>店舗名</dt><dd>{store.name}</dd></div><div><dt>英語・ローマ字表記</dt><dd>{store.romanized}<br />{store.asciiName}</dd></div><div><dt>業態</dt><dd>日本料理・懐石料理・会席料理</dd></div><div><dt>住所</dt><dd>{store.address}</dd></div><div><dt>電話番号</dt><dd><a href={`tel:${store.phone}`}>{store.phone}</a></dd></div></dl><dl><div><dt>営業時間</dt><dd>{store.hours.map(x=><span key={x}>{x}<br /></span>)}</dd></div><div><dt>定休日</dt><dd>{store.closed}</dd></div><div><dt>最寄り駅</dt><dd>京阪本線 清水五条駅</dd></div><div><dt>予約</dt><dd>予約可（電話・予約サイト）</dd></div><div><dt>公式サイト</dt><dd><a href={store.official} target="_blank" rel="noopener noreferrer">san.shintaro.me</a></dd></div></dl></div><p className="notice">営業時間・定休日・料理内容は変更される場合があります。最新情報は店舗へ直接ご確認ください。</p></div></section>
+      <section className="dark" id="info"><div className="wrap"><SectionTitle eyebrow="INFORMATION">店舗基本情報</SectionTitle><div className="info-grid"><dl><div><dt>店舗名</dt><dd>{"六条河原院 讃｜京都 和食・懐石料理"}</dd></div><div><dt>英語・ローマ字表記</dt><dd>{store.romanized}<br />{store.asciiName}</dd></div><div><dt>業態</dt><dd>日本料理・懐石料理・会席料理</dd></div><div><dt>住所</dt><dd>{store.address}</dd></div><div><dt>電話番号</dt><dd><a href={`tel:${store.phone}`}>{store.phone}</a></dd></div></dl><dl><div><dt>営業時間</dt><dd>{store.hours.map(x=><span key={x}>{x}<br /></span>)}</dd></div><div><dt>定休日</dt><dd>{store.closed}</dd></div><div><dt>最寄り駅</dt><dd>京阪本線 清水五条駅</dd></div><div><dt>予約</dt><dd>予約可（電話・予約サイト）</dd></div><div><dt>公式サイト</dt><dd><a href={store.official} target="_blank" rel="noopener noreferrer">san.shintaro.me</a></dd></div></dl></div><p className="notice">営業時間・定休日・料理内容は変更される場合があります。最新情報は店舗へ直接ご確認ください。</p></div></section>
 
       <section className="wrap menu"><SectionTitle eyebrow="CUISINE">料理について</SectionTitle><div className="menu-card"><div><p className="kicker">JAPANESE CUISINE</p><h3>季節を映す、和食と懐石</h3></div><p>日本料理の昼席・夜席が案内されています。掲載情報では季節の食材、炭火を使った料理、手打ち蕎麦、冬季の間人蟹などが紹介されています。仕入れや季節によって内容が変わるため、当日の料理や料金、アレルギーへの対応は予約時に店舗へお問い合わせください。</p></div></section>
 
@@ -81,7 +81,7 @@ export default function Home() {
       <section className="faq wrap" id="faq"><SectionTitle eyebrow="FAQ">よくある質問</SectionTitle><div>{faqs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<span>＋</span></summary><p>{a}</p></details>)}</div></section>
 
       <section className="keywords wrap"><SectionTitle eyebrow="SEARCH GUIDE">関連する検索語句</SectionTitle><p className="section-note">店舗名、京都・清水五条・下京区などのエリア、料理ジャンル、予約・アクセス情報を探す際の表現を整理しています。</p><details><summary>日本語の関連語句 200件を表示</summary><div className="chips">{jaKeywords.map(x=><span key={x}>{x}</span>)}</div></details><details><summary>English search phrases — 200</summary><div className="chips">{enKeywords.map(x=><span key={x}>{x}</span>)}</div></details></section>
-    <section className="refreshClosing"><p>六条河原院 讃</p><h2>ご来店の前に。</h2><div><a href="https://san.shintaro.me/index.html">店舗のご案内</a><a href="tel:075-341-7339">電話する</a></div></section></main>
-    <footer><div className="wrap footer-grid"><div><p className="footer-brand">六条河原院 <b>讃</b></p><p>{store.romanized}</p></div><div><p>{store.address}</p><a href={`tel:${store.phone}`}>{store.phone}</a></div><div><a href={store.official}>公式サイト</a><a href={store.instagram}>Instagram</a><a href={store.maps}>Googleマップ</a></div></div><p className="copyright">© {new Date().getFullYear()} 六条河原院 讃 information page</p></footer>
+    <section className="refreshClosing"><p>{"六条河原院 讃｜京都 和食・懐石料理"}</p><h2>ご来店の前に。</h2><div><a href="https://san.shintaro.me/index.html">店舗のご案内</a><a href="tel:075-341-7339">電話する</a></div></section></main>
+    <footer><div className="wrap footer-grid"><div><p className="footer-brand google-store-brand">{"六条河原院 讃｜京都 和食・懐石料理"}</p><p>{store.romanized}</p></div><div><p>{store.address}</p><a href={`tel:${store.phone}`}>{store.phone}</a></div><div><a href={store.official}>公式サイト</a><a href={store.instagram}>Instagram</a><a href={store.maps}>Googleマップ</a></div></div><p className="copyright">© {new Date().getFullYear()} 六条河原院 讃 information page</p></footer>
   </>;
 }
